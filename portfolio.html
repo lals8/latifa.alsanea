@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Latifa AlSanea — Personal</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --navy:#08102a;
+      --navy-2:#08162e;
+      --gold:#c9a84b;
+      --muted:#9ea9c0;
+      --card: rgba(255,255,255,0.03);
+      --glass: rgba(255,255,255,0.03);
+      --silver:#c6cacf;
+      --radius:14px;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(10,22,45,0.55), transparent),
+                  radial-gradient(1000px 500px at 90% 90%, rgba(6,12,28,0.45), transparent),
+                  linear-gradient(180deg,var(--navy),var(--navy-2));
+      color:#eaf0fb;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    /* container */
+    .wrap{
+      width:100%;
+      max-width:var(--max-width);
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:start;
+    }
+    @media (max-width:980px){
+      .wrap{grid-template-columns:1fr; padding-bottom:40px}
+    }
+
+    /* Card style */
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:26px;
+      box-shadow: 0 12px 40px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px);
+    }
+
+    /* Left (main) */
+    .hero{
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-top{
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      align-items:center;
+    }
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    .logo {
+      width:84px;height:84px;border-radius:12px;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg, rgba(201,168,75,0.12), rgba(255,255,255,0.02));
+      border:1px solid rgba(201,168,75,0.15);
+      font-family:"Playfair Display",serif;
+      color:var(--gold);
+      font-size:34px;
+      box-shadow: 0 6px 20px rgba(6,10,20,0.6);
+    }
+    .brand h1{
+      margin:0;font-family:"Playfair Display",serif;font-size:28px;color:var(--gold);
+      letter-spacing:0.6px;
+    }
+    .brand p{margin:0;color:var(--muted);font-size:13px}
+
+    .intro{
+      margin-top:18px;
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    .avatar{
+      min-width:150px;width:150px;height:150px;border-radius:12px;
+      overflow:hidden;border: 4px solid rgba(255,255,255,0.03);
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      display:flex;align-items:center;justify-content:center;
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .meta{
+      flex:1;
+    }
+    .meta .title{
+      font-family:"Playfair Display",serif;font-size:22px;color:var(--gold);margin:0 0 6px;
+      display:flex;gap:8px;align-items:center;
+    }
+    .meta .subtitle{margin:0;color:var(--muted);font-size:14px}
+    .meta .about{
+      margin-top:12px;color:#dfe8f7;line-height:1.55;font-size:15px;
+    }
+
+    /* small stats row */
+    .stats{
+      display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;
+    }
+    .stat{
+      background:var(--card);padding:10px 12px;border-radius:12px;font-size:13px;color:var(--muted);
+      display:flex;flex-direction:column;min-width:110px;
+    }
+    .stat b{font-size:16px;color:#fff;margin-bottom:6px}
+
+    /* Sections */
+    section.h-sect{margin-top:20px}
+    .sect-title{
+      display:flex;align-items:center;gap:12px;margin-bottom:12px;
+    }
+    .sect-title h3{margin:0;font-family:"Playfair Display",serif;color:var(--gold);font-size:18px}
+    .sect-title p{margin:0;color:var(--muted);font-size:13px}
+
+    /* Certificates carousel */
+    .cert-wrap{position:relative}
+    .cert-strip{
+      display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;
+      -webkit-overflow-scrolling:touch;scroll-behavior:smooth;
+    }
+    .cert-card{
+      min-width:260px;height:120px;border-radius:12px;padding:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.025);
+      display:flex;flex-direction:column;justify-content:center;
+    }
+    .cert-card h4{margin:0;font-size:15px;color:#fff}
+    .cert-card p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    /* Experience & goals */
+    .two-col{
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;
+    }
+    @media (max-width:680px){.two-col{grid-template-columns:1fr}}
+
+    .goal{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);
+    }
+    .goal h4{margin:0 0 6px;color:var(--gold);font-family:"Playfair Display",serif}
+    .goal p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Gallery */
+    .gallery{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+    }
+    @media (max-width:980px){.gallery{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:520px){.gallery{grid-template-columns:1fr}}
+
+    .photo{
+      height:140px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;
+      overflow:hidden;
+    }
+    .photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* Right column (side) */
+    .side{
+      position:sticky;top:36px;
+      height:fit-content;
+    }
+    .contact-card{display:flex;flex-direction:column;gap:10px;align-items:start}
+    .contact-row{display:flex;gap:10px;align-items:center}
+    .pill{background:rgba(255,255,255,0.03);padding:10px 12px;border-radius:999px;font-weight:600;color:var(--muted);font-size:14px}
+    .btn-mail{background:linear-gradient(90deg,var(--gold), rgba(201,168,75,0.8));color:#061028;padding:10px 14px;border-radius:12px;font-weight:700;border:none;cursor:pointer}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* footer small */
+    .foot-note{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* Intro overlay animation */
+    .intro-overlay{
+      position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(8,16,42,0.97), rgba(8,16,42,0.9));
+      z-index:1200;backdrop-filter: blur(4px);
+    }
+    .intro-card{
+      width:340px;height:180px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px solid rgba(255,255,255,0.03);
+      transform:translateY(0);opacity:1;
+    }
+    .intro-card h2{margin:0;font-family:"Playfair Display",serif;color:var(--gold);letter-spacing:0.6px}
+    .intro-card p{margin:0;color:var(--muted);font-size:14px}
+
+    /* sparkle canvas on background */
+    #sparkles{
+      position:fixed;left:0;top:0;pointer-events:none;z-index:10;
+      mix-blend-mode:screen; /* make them lighter over dark bg */
+    }
+
+    /* subtle reveal animation for sections */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.9,.3,1)}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* Scrollbar styling for certificates strip - subtle */
+    .cert-strip::-webkit-scrollbar{height:8px}
+    .cert-strip::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--silver),rgba(255,255,255,0.06));border-radius:10px}
+  </style>
+</head>
+<body>
+
+  <!-- silver sparkles canvas -->
+  <canvas id="sparkles"></canvas>
+
+  <!-- intro overlay -->
+  <div id="introOverlay" class="intro-overlay" aria-hidden="true">
+    <div class="intro-card" role="dialog" aria-label="Welcome">
+      <div style="width:72px;height:72px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg, rgba(201,168,75,0.12), rgba(255,255,255,0.02));border:1px solid rgba(201,168,75,0.12);">
+        <span style="font-family:'Playfair Display';color:var(--gold);font-size:36px">L</span>
+      </div>
+      <h2>Latifa AlSanea</h2>
+      <p>Welcome — a refined portfolio & personal profile</p>
+    </div>
+  </div>
+
+  <main class="wrap" id="page">
+
+    <!-- MAIN (left) -->
+    <div class="card hero" id="mainCard">
+      <div class="hero-top">
+        <div class="brand" aria-hidden="true">
+          <div class="logo">L</div>
+          <div>
+            <h1>Latifa AlSanea 🍸🪩</h1>
+            <p>Student • Riyadh, Saudi Arabia</p>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <p class="small">Elegant • Classic • Ambitious</p>
+          <p class="small">Emojis: 🍸💸👩🏻‍💻🤩💄🐆</p>
+        </div>
+      </div>
+
+      <div class="intro">
+        <div class="avatar" aria-hidden="true">
+          <!-- placeholder image chosen to match rich aesthetic (you can replace) -->
+          <img src="https://images.unsplash.com/photo-1531891437562-430a6f4f66b9?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=6c4b8f9e7faef6a6f5c7b1f7f682e0f9" alt="Latifa AlSanea">
+        </div>
+
+        <div class="meta">
+          <div class="title">Latifa AlSanea — Student · Riyadh <span style="font-size:16px;margin-left:8px">💸</span></div>
+          <div class="subtitle">Passionate about business, entrepreneurship & robotics</div>
+          <div class="about">
+            Latifa AlSanea is a Saudi student from Riyadh with a growing passion for business and entrepreneurship, alongside a curiosity for robotics and innovation. She believes that ambition, elegance, and creativity are the foundations of true success.
+          </div>
+
+          <div class="stats" role="list" aria-label="quick stats">
+            <div class="stat" role="listitem"><b>Business</b><span class="small">Early experience in trade & commerce</span></div>
+            <div class="stat" role="listitem"><b>Robotics</b><span class="small">Intro projects & automation</span></div>
+            <div class="stat" role="listitem"><b>Goals</b><span class="small">Porsche • Youngest millionaire • Life success</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certificates (carousel) -->
+      <section class="h-sect reveal" id="certificates">
+        <div class="sect-title">
+          <h3>Certificates</h3>
+          <p>Slide to view — your certificates will appear here</p>
+        </div>
+
+        <div class="cert-wrap">
+          <div class="cert-strip" id="certStrip">
+            <!-- placeholder cards; replace content/images when you have the certificates -->
+            <div class="cert-card">
+              <h4>Certificate 1</h4>
+              <p>Provider &nbsp; • &nbsp; 2023</p>
+            </div>
+            <div class="cert-card">
+              <h4>Certificate 2</h4>
+              <p>Provider &nbsp; • &nbsp; 2022</p>
+            </div>
+            <div class="cert-card">
+              <h4>Certificate 3</h4>
+              <p>Provider &nbsp; • &nbsp; 2021</p>
+            </div>
+            <div class="cert-card">
+              <h4>Certificate 4</h4>
+              <p>Provider &nbsp; • &nbsp; 2020</p>
+            </div>
+            <div class="cert-card">
+              <h4>Certificate 5</h4>
+              <p>Provider &nbsp; • &nbsp; 2019</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience & Goals -->
+      <section class="h-sect reveal" id="expGoals">
+        <div class="two-col">
+          <div>
+            <div class="sect-title"><h3>Experience</h3><p>Brief overview</p></div>
+            <div class="goal">
+              <h4>Business & Trade</h4>
+              <p>Early hands-on experience in commerce — learning market dynamics, negotiation, and small-scale trade strategies. 🍸</p>
+            </div>
+            <div style="height:12px"></div>
+            <div class="goal">
+              <h4>Robotics & Automation</h4>
+              <p>Introductory projects in robotics programming and automation logic — combining tech curiosity with practical implementation. 👩🏻‍💻</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="sect-title"><h3>Goals</h3><p>Ambitions & dreams</p></div>
+
+            <div class="goal">
+              <h4>Own a Porsche</h4>
+              <p>I aim to own a Porsche — a symbol of the life I build through success and high standards. 🏁</p>
+            </div>
+            <div style="height:12px"></div>
+
+            <div class="goal">
+              <h4>Youngest Millionaire in Saudi Arabia</h4>
+              <p>To become the youngest millionaire in the Kingdom — by blending entrepreneurship, integrity and innovation. 💸</p>
+            </div>
+            <div style="height:12px"></div>
+
+            <div class="goal">
+              <h4>Success in Life</h4>
+              <p>Achieve meaningful success — personal growth, contribution to community, and living elegantly. 🤩</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery -->
+      <section class="h-sect reveal" id="gallery">
+        <div class="sect-title">
+          <h3>Gallery</h3><p>7 photo slots — replace with your images</p>
+        </div>
+        <div class="gallery" aria-live="polite">
+          <!-- 7 placeholders -->
+          <div class="photo"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3f2b6e5f6b8f4f2e2e5a9e8c3a1a0b2c" alt="gallery 1"></div>
+          <div class="photo"><img src="https://images.unsplash.com/photo-1514996937319-344454492b37?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8d3a4f8c1aef6b55e0b0c8c9b1a2b3d4" alt="gallery 2"></div>
+          <div class="photo"><img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c" alt="gallery 3"></div>
+          <div class="photo"><img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b" alt="gallery 4"></div>
+          <div class="photo"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d" alt="gallery 5"></div>
+          <div class="photo"><img src="https://images.unsplash.com/photo-1505685296765-3a2736de412f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e" alt="gallery 6"></div>
+          <div class="photo"><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f" alt="gallery 7"></div>
+        </div>
+      </section>
+
+      <div style="height:14px"></div>
+      <div class="foot-note">Designed with a classic touch • Old Money inspired</div>
+    </div>
+
+    <!-- SIDE (right) -->
+    <aside class="side card">
+      <div class="contact-card">
+        <div class="sect-title"><h3>Contact</h3><p>Let's connect</p></div>
+
+        <div class="contact-row">
+          <div class="pill">Email</div>
+          <div style="flex:1">
+            <a class="small" href="mailto:latifahalsanea42@gmail.com" style="color:#eaf0fb;text-decoration:none;font-weight:600">latifahalsanea42@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div class="pill">Phone</div>
+          <div style="flex:1"><a class="small" href="tel:+966599826740" style="color:#eaf0fb;text-decoration:none;font-weight:600">+966 59 982 6740</a></div>
+        </div>
+
+        <div style="height:8px"></div>
+        <button class="btn-mail" onclick="location.href='mailto:latifahalsanea42@gmail.com'">Send Email ✉️</button>
+
+        <div style="height:14px"></div>
+        <div class="sect-title"><h3>Quick Links</h3><p>Personal highlights</p></div>
+
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="pill">🎓 Certificates (scroll)</div>
+          <div class="pill">📷 Gallery (7 slots)</div>
+          <div class="pill">🚗 Porsche (goal)</div>
+        </div>
+
+        <div style="height:12px"></div>
+        <div class="foot-note">© Latifa AlSanea</div>
+      </div>
+    </aside>
+
+  </main>
+
+  <script>
+    // ---------- Intro animation hide ----------
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const ov = document.getElementById('introOverlay');
+        ov.style.transition = 'opacity .9s ease, transform .9s ease';
+        ov.style.opacity = '0';
+        ov.style.transform = 'translateY(-10px)';
+        setTimeout(()=> ov.remove(),1100);
+      }, 1100);
+    });
+
+    // ---------- Reveal on scroll ----------
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, {threshold:.12});
+    reveals.forEach(r=>obs.observe(r));
+
+    // ---------- Certificates drag-to-scroll ----------
+    const strip = document.getElementById('certStrip');
+    let isDown=false, startX, scrollLeft;
+    strip.addEventListener('mousedown', (e)=>{
+      isDown=true; strip.classList.add('active'); startX=e.pageX - strip.offsetLeft; scrollLeft = strip.scrollLeft;
+    });
+    strip.addEventListener('mouseleave', ()=>{ isDown=false; strip.classList.remove('active'); });
+    strip.addEventListener('mouseup', ()=>{ isDown=false; strip.classList.remove('active'); });
+    strip.addEventListener('mousemove', (e)=>{
+      if(!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - strip.offsetLeft;
+      const walk = (x - startX) * 1; //scroll-fast
+      strip.scrollLeft = scrollLeft - walk;
+    });
+    // touch support
+    let touchStartX=0, touchScrollLeft=0;
+    strip.addEventListener('touchstart', (e)=>{ touchStartX = e.touches[0].pageX; touchScrollLeft = strip.scrollLeft; });
+    strip.addEventListener('touchmove', (e)=>{ const x = e.touches[0].pageX; strip.scrollLeft = touchScrollLeft - (x - touchStartX); });
+
+    // ---------- Sparkles (silver particles) ----------
+    (function(){
+      const canvas = document.getElementById('sparkles');
+      const ctx = canvas.getContext('2d');
+      let W = canvas.width = window.innerWidth;
+      let H = canvas.height = window.innerHeight;
+      const n = Math.round((W*H)/50000); // density adjusts with screen size
+      const particles = [];
+
+      function rand(min,max){ return Math.random()*(max-min)+min; }
+
+      function makeParticle(){
+        return {
+          x: rand(0,W),
+          y: rand(0,H),
+          r: rand(0.8,2.6),
+          vx: rand(-0.15,0.15),
+          vy: rand(-0.05,0.05),
+          alpha: rand(0.15,0.9),
+          tw: rand(60,240) // twinkle period
+        };
+      }
+
+      for(let i=0;i<n;i++) particles.push(makeParticle());
+
+      let t=0;
+      function frame(){
+        ctx.clearRect(0,0,W,H);
+        t++;
+        for(let p of particles){
+          // gentle movement
+          p.x += p.vx;
+          p.y += p.vy;
+          if(p.x< -10) p.x = W+10;
+          if(p.x> W+10) p.x = -10;
+          if(p.y< -10) p.y = H+10;
+          if(p.y> H+10) p.y = -10;
+
+          // twinkle alpha
+          const tw = (Math.sin((t+p.tw)/20)+1)/2; // 0..1
+          const alpha = Math.max(0.12, Math.min(1, p.alpha * (0.4 + tw*0.8)));
+
+          // draw as soft silver dots
+          const grd = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*8);
+          grd.addColorStop(0, `rgba(198,202,207,${alpha})`);
+          grd.addColorStop(0.4, `rgba(198,202,207,${alpha*0.35})`);
+          grd.addColorStop(1, `rgba(198,202,207,0)`);
+
+          ctx.beginPath();
+          ctx.fillStyle = grd;
+          ctx.arc(p.x,p.y,p.r*6,0,Math.PI*2);
+          ctx.fill();
+        }
+        requestAnimationFrame(frame);
+      }
+      frame();
+
+      window.addEventListener('resize', ()=>{
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      });
+    })();
+
+    // ---------- small accessibility: keyboard focus visible for mail button ----------
+    document.querySelector('.btn-mail').addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter') e.target.click();
+    });
+
+    // ---------- allow quick replacement of gallery images by drag-drop (optional helper) ----------
+    // Not required, but handy: double-click a placeholder to change image URL.
+    document.querySelectorAll('.photo').forEach(photo=>{
+      photo.addEventListener('dblclick', ()=>{
+        const url = prompt('Enter image URL to replace this placeholder (leave empty to keep):');
+        if(url) {
+          const img = photo.querySelector('img');
+          img.src = url;
+        }
+      });
+    });
+
+    // ---------- ensure images are loaded nicely ----------
+    window.addEventListener('load', ()=> {
+      document.querySelectorAll('img').forEach(img=>{
+        img.setAttribute('loading','lazy');
+      });
+    });
+  </script>
+
+</body>
+</html>

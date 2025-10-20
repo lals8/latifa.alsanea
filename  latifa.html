@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Latifah AlSanea | Personal Portfolio</title>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap');
+
+  body {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    background-color: #040438;
+    color: silver;
+    overflow-x: hidden;
+  }
+
+  /* ✨ Sparkles background */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+    background-size: 4px 4px;
+    opacity: 0.3;
+    pointer-events: none;
+    animation: shimmer 20s infinite linear;
+  }
+
+  @keyframes shimmer {
+    0% {background-position: 0 0;}
+    100% {background-position: 1000px 1000px;}
+  }
+
+  /* Navbar */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(14, 18, 69, 0.9);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 12px 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(192,192,192,0.2);
+  }
+
+  nav a {
+    color: silver;
+    text-decoration: none;
+    font-size: 1.1em;
+    transition: color 0.3s;
+  }
+
+  nav a:hover {
+    color: #15335f;
+  }
+
+  /* Sections */
+  section {
+    text-align: center;
+    padding: 100px 20px;
+    animation: fadeInUp 1s ease forwards;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Logo Section */
+  .logo-container {
+    margin-top: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .logo-frame {
+    border: 2px solid silver;
+    border-radius: 50%;
+    padding: 30px;
+    width: 180px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.03);
+    box-shadow: 0 0 25px rgba(192,192,192,0.2);
+  }
+
+  .logo-frame img {
+    width: 120px;
+    border-radius: 50%;
+  }
+
+  .tagline {
+    margin-top: 25px;
+    font-size: 1.2em;
+    letter-spacing: 1px;
+    color: silver;
+  }
+
+  /* Certificates carousel */
+  .carousel {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    gap: 20px;
+    padding: 20px;
+    scrollbar-width: none;
+  }
+
+  .carousel img {
+    width: 250px;
+    height: 170px;
+    border-radius: 12px;
+    border: 2px solid silver;
+    transition: transform 0.4s ease;
+  }
+
+  .carousel img:hover {
+    transform: scale(1.05);
+  }
+
+  /* Contact */
+  .contact p {
+    font-size: 1.1em;
+    margin: 8px 0;
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px 10px;
+    border-top: 1px solid rgba(192,192,192,0.2);
+    font-size: 0.9em;
+    opacity: 0.8;
+  }
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#about">About Me</a>
+  <a href="#certificates">Certificates</a>
+  <a href="#experience">Experience</a>
+  <a href="#goals">Goals</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="home" class="logo-container">
+  <div class="logo-frame">
+    <img src="/Users/latifa/Desktop/ملف الانجاز/Screenshot 2025-10-16 at 12.54.47 PM.png" alt="Latifah logo">
+  </div>
+  <div class="tagline">Latifah AlSanea | Student & Future Millionaire 💸🩵</div>
+</section>
+
+<section id="about">
+  <h2>About Me 🍸</h2>
+  <p>I’m <strong>Latifah AlSanea</strong>, a student from Riyadh, Saudi Arabia 🇸🇦.<br>
+  Passionate about <em>business, innovation, and robotics</em> 👩🏻‍💻🤩.<br>
+  My dream is to own a Porsche 🐆 and become one of the youngest millionaires in the Kingdom 💸.</p>
+</section>
+
+<section id="certificates">
+  <h2>Certificates 🪩</h2>
+  <div class="carousel">
+    <img src="/Users/latifa/Desktop/ملف الانجاز/Screenshot 2025-10-16 at 12.29.39 PM.png" alt="Certificate 1">
+    <img src="/Users/latifa/Desktop/ملف الانجاز/Screenshot 2025-10-16 at 12.30.27 PM.png" alt="Certificate 2">
+    <img src="/Users/latifa/Desktop/ملف الانجاز/Screenshot 2025-10-16 at 12.30.21 PM.png" alt="Certificate 3">
+    <img src="/Users/latifa/Desktop/ملف الانجاز/Screenshot 2025-10-16 at 12.30.11 PM.png" alt="Certificate 4">
+    <img src="/Users/latifa/Desktop/ملف الانجاز/Screenshot 2025-10-16 at 12.30.07 PM.png" alt="Certificate 5">
+    <img src="/Users/latifa/Desktop/ملف الانجاز/Screenshot 2025-10-16 at 12.29.58 PM.png" alt="Certificate 6">
+    <img src="/Users/latifa/Desktop/ملف الانجاز/Screenshot 2025-10-16 at 12.29.39 PM.png" alt="Certificate 7">
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience 💄</h2>
+  <p>I have early experience in <strong>business</strong> and <strong>robotics programming</strong> 🤖.  
+  I enjoy exploring ideas, learning, and taking every opportunity to grow 🪩.</p>
+</section>
+
+<section id="goals">
+  <h2>My Goals 💸</h2>
+  <p>💄 Achieve success and confidence in life.<br>
+     💸 Become one of the youngest millionaires in Saudi Arabia.<br>
+     🍸 Own my dream Porsche.<br>
+     🐆 Inspire others with creativity and elegance.</p>
+</section>
+
+<section id="gallery">
+  <h2>Gallery 🤩</h2>
+  <p>Coming soon... more sparkle moments 🪩✨</p>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact 💌</h2>
+  <p>Email: <a href="mailto:latifahalsanea42@gmail.com">latifahalsanea46@gmail.com</a></p>
+  <p>Phone: 0599821710</p>
+</section>
+
+<footer>
+  © 2025 Latifah AlSanea | Designed with 💎 elegance & sparkle
+</footer>
+
+</body>
+</html>
